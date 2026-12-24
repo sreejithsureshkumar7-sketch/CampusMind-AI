@@ -1,1 +1,67 @@
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#061b2e;color:#fff}.login-body{min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#061425,#00d4ff)}.login-card{width:min(92%,430px);padding:35px;border:1px solid #28d9ff;border-radius:24px;background:rgba(5,20,40,.75);box-shadow:0 0 30px #00d4ff55}.logo{width:58px;height:58px;border-radius:16px;background:#bfffff;color:#063;display:grid;place-items:center;font-weight:900;margin-bottom:15px}input,select{width:100%;padding:14px;margin:9px 0;border:1px solid #28d9ff;border-radius:12px;background:#08233d;color:#fff}button{padding:13px 18px;border:0;border-radius:12px;background:#fff;color:#069;font-weight:800;cursor:pointer;margin:7px}.secondary{background:#05c7df;color:#fff}.link-btn{background:transparent;color:white}.msg{font-weight:bold}.sidebar{position:fixed;left:0;top:0;width:260px;height:100vh;background:#071728;padding:28px;border-right:1px solid #184b70}.sidebar a,.sidebar button{display:block;width:100%;text-decoration:none;margin:14px 0;color:#fff}.content{margin-left:260px;padding:30px}.hero,.card,.panel{background:linear-gradient(135deg,#092748,#0e5d8d);border:1px solid #1d8cc7;border-radius:22px;padding:25px;margin-bottom:22px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.card b{font-size:42px;color:#70fff4}.student-card{display:grid;gap:8px;background:#05182b;border:1px solid #198cc7;border-radius:16px;padding:16px;margin:12px 0}.danger{background:#ff5c7a;color:white}.chat-output{margin-top:12px;background:#03111f;padding:18px;border-radius:12px}@media(max-width:850px){.sidebar{position:static;width:100%;height:auto}.content{margin-left:0}.grid{grid-template-columns:1fr}}
+/* CampusMind AI — developer design: teal primary, neutral grey/white/charcoal, flat */
+:root{
+  --primary:#0f766e; --primary-dark:#115e59; --ink:#1f2937; --muted:#5b6470;
+  --bg:#f4f6f6; --surface:#fff; --line:#d9e0de; --charcoal:#1c2422; --danger:#b42318;
+  --radius:10px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+h1,h2,h3{line-height:1.2;margin:0 0 10px}
+p{color:var(--muted)}
+a{color:var(--primary-dark)}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* Login */
+.login-body{min-height:100vh;display:grid;place-items:center;background:var(--charcoal);padding:20px}
+.login-card{width:min(100%,430px);padding:32px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.login-card p{margin-top:0}
+.logo{width:52px;height:52px;border-radius:10px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px;margin-bottom:16px}
+
+/* Forms and buttons */
+input,select,textarea{width:100%;padding:11px 12px;margin:7px 0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);outline:none}
+button{padding:10px 16px;border:1px solid var(--primary);border-radius:8px;background:var(--primary);color:#fff;font:inherit;font-weight:600;cursor:pointer;margin:7px 7px 7px 0}
+button:hover{background:var(--primary-dark)}
+.secondary{background:#fff;color:var(--primary-dark)}
+.secondary:hover{background:#eef5f4}
+.link-btn{background:transparent;border-color:transparent;color:var(--primary-dark);padding-left:0}
+.link-btn:hover{background:transparent;text-decoration:underline}
+.msg{font-weight:600;color:var(--ink)}
+.danger{background:#fff;border-color:#e3b7b2;color:var(--danger)}
+.danger:hover{background:#fdf0ef}
+
+/* Dashboard shell */
+.sidebar{position:fixed;left:0;top:0;width:260px;height:100vh;background:var(--charcoal);color:#fff;padding:26px 20px;border-right:1px solid #2b3532;overflow-y:auto}
+.sidebar h2{color:#fff}
+.sidebar p{color:#b9c4c0;font-size:14px;word-break:break-all}
+.sidebar a{display:block;width:100%;text-decoration:none;margin:4px 0;padding:10px 12px;border-radius:8px;color:#dbe3e0;font-weight:500}
+.sidebar a:hover{background:rgba(255,255,255,.07);color:#fff}
+.sidebar button{width:100%;margin:12px 0 18px;background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+.sidebar button:hover{background:rgba(255,255,255,.08)}
+.content{margin-left:260px;padding:30px;max-width:1180px}
+.hero,.card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:18px}
+.hero{border-top:3px solid var(--primary)}
+.hero p{margin-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+.grid .card{margin-bottom:0}
+.card h3{font-size:14px;color:var(--muted);font-weight:600}
+.card b{font-size:34px;color:var(--primary-dark);line-height:1.1}
+.student-card{display:grid;gap:6px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin:12px 0}
+.chat-output{margin-top:12px;background:var(--bg);border:1px solid var(--line);padding:16px;border-radius:8px;white-space:pre-wrap}
+
+/* Classes used by app.js */
+.insight-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.badge{display:inline-block;padding:2px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:12px;font-weight:600}
+.bar-bg{height:8px;background:#e6ebea;border-radius:8px;overflow:hidden}
+.bar-fill{height:100%;background:var(--primary)}
+.bar-row{display:grid;gap:6px;margin:10px 0}
+.bar-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.action-btn{background:#fff;color:var(--primary-dark)}
+.action-btn.delete{border-color:#e3b7b2;color:var(--danger)}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){
+  .sidebar{position:static;width:100%;height:auto}
+  .content{margin-left:0;padding:20px}
+}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.login-card{padding:24px}}
