@@ -65,12 +65,12 @@ function getRisk(student) {
 function getSuggestion(student) {
   const risk = getRisk(student);
   if (risk === "High") {
-    return `${student.name} needs urgent support: attendance improve pannunga, weak subjects ku daily practice, mini project work start pannunga.`;
+    return `${student.name} needs urgent support: improve attendance, practise weak subjects daily, and start mini project work.`;
   }
   if (risk === "Medium") {
-    return `${student.name} needs improvement: marks/skills score 70+ target panni weekly progress check pannunga.`;
+    return `${student.name} needs improvement: target a marks/skills score of 70+ and check progress weekly.`;
   }
-  return `${student.name} is performing well: placement preparation, resume, GitHub projects improve pannalam.`;
+  return `${student.name} is performing well: continue placement preparation and improve the resume and GitHub projects.`;
 }
 
 function normalizeStudent(student) {
@@ -98,10 +98,10 @@ function setConnection(mode, message = "") {
   } else if (mode === "error") {
     els.connectionDot.classList.add("error");
     els.connectionTitle.textContent = "Firebase Error";
-    els.connectionText.textContent = message || "Config / rules check pannunga";
+    els.connectionText.textContent = message || "Check the config / rules";
   } else {
     els.connectionTitle.textContent = "Local Mode";
-    els.connectionText.textContent = message || "Browser storage-la save aagum";
+    els.connectionText.textContent = message || "Saved in browser storage";
   }
 }
 
@@ -139,7 +139,7 @@ function parseFirebaseConfig(input) {
 async function initFirebaseFromStorage() {
   const rawConfig = localStorage.getItem(FIREBASE_CONFIG_KEY);
   if (!rawConfig) {
-    setConnection("local", "Firebase setup pannala");
+    setConnection("local", "Firebase is not set up");
     loadLocalStudents();
     render();
     return;
@@ -171,8 +171,8 @@ function listenStudentsFromFirebase() {
     render();
   }, (error) => {
     console.error(error);
-    setConnection("error", "Firestore rules / index check pannunga");
-    showToast("Firebase read error. Firestore rules check pannunga.");
+    setConnection("error", "Check Firestore rules / index");
+    showToast("Firebase read error. Check the Firestore rules.");
   });
 }
 
@@ -180,30 +180,30 @@ async function saveStudent(student) {
   const clean = normalizeStudent(student);
   if (usingFirebase && db && firestore) {
     await firestore.setDoc(firestore.doc(db, "students", clean.id), clean, { merge: true });
-    showToast("Student Firebase-la save aachu");
+    showToast("Student saved to Firebase");
   } else {
     const index = students.findIndex((item) => item.id === clean.id);
     if (index >= 0) students[index] = clean;
     else students.unshift(clean);
     saveLocalStudents();
     render();
-    showToast("Student local-la save aachu");
+    showToast("Student saved locally");
   }
 }
 
 async function deleteStudent(id) {
   const target = students.find((item) => item.id === id);
-  const ok = confirm(`${target?.name || "Student"} data delete pannalama?`);
+  const ok = confirm(`Delete ${target?.name || "Student"} data?`);
   if (!ok) return;
 
   if (usingFirebase && db && firestore) {
     await firestore.deleteDoc(firestore.doc(db, "students", id));
-    showToast("Student delete aachu");
+    showToast("Student deleted");
   } else {
     students = students.filter((item) => item.id !== id);
     saveLocalStudents();
     render();
-    showToast("Student delete aachu");
+    showToast("Student deleted");
   }
 }
 
@@ -232,7 +232,7 @@ function renderMetrics() {
 function renderTable() {
   const data = getFilteredStudents();
   if (!data.length) {
-    els.studentTable.innerHTML = `<tr><td colspan="9">No students found. Add Student click pannunga.</td></tr>`;
+    els.studentTable.innerHTML = `<tr><td colspan="9">No students found. Click Add Student.</td></tr>`;
     return;
   }
 
@@ -289,14 +289,14 @@ function renderInsights() {
   cards.push({
     title: "AI Summary",
     text: students.length
-      ? `Total ${students.length} students analyze pannirukku. Average attendance ${avgAttendance}%. High risk students count ${highRiskStudents.length}.`
-      : "Data add pannina AI insight automatic varum."
+      ? `Total ${students.length} students analysed. Average attendance ${avgAttendance}%. High risk students count ${highRiskStudents.length}.`
+      : "Add data and AI insights will appear automatically."
   });
 
   if (highRiskStudents.length) {
     cards.push({ title: "Risk Alert", text: highRiskStudents.map(getSuggestion).join(" ") });
   } else {
-    cards.push({ title: "Risk Alert", text: "Current data-la high risk students illa. Regular monitoring continue pannunga." });
+    cards.push({ title: "Risk Alert", text: "No high-risk students in the current data. Continue regular monitoring." });
   }
 
   if (bestStudents.length) {
@@ -305,7 +305,7 @@ function renderInsights() {
 
   cards.push({
     title: "Career Recommendation Logic",
-    text: "Marks + skills + project + communication score combine panni placement readiness calculate pannum. Low score irundha improvement suggestion auto generate aagum."
+    text: "Marks, skills, project and communication scores are combined to calculate placement readiness. A low score generates an improvement suggestion automatically."
   });
 
   els.aiInsights.innerHTML = cards.map((card) => `
@@ -358,7 +358,7 @@ function openFirebaseDialog() {
 }
 
 async function seedSampleData() {
-  const ok = confirm("Sample data load pannalama? Existing data kooda irukkum.");
+  const ok = confirm("Load sample data? Existing data will be kept.");
   if (!ok) return;
   for (const item of sampleStudents) {
     await saveStudent({ ...item, id: crypto.randomUUID() });
@@ -414,7 +414,7 @@ function bindEvents() {
       showToast("Firebase config saved. Connecting...");
       await initFirebaseFromStorage();
     } catch (error) {
-      showToast("Config JSON format wrong. Double quotes use pannunga.");
+      showToast("Config JSON format is wrong. Use double quotes.");
     }
   });
 
